@@ -1,6 +1,9 @@
 require'var_settings' -- Note: this must run first to capture the leader key
 require'keymaps'
 
+-- Experimental message/cmdline UI (Neovim 0.12+, see :help ui2); pcall in case the module moves
+pcall(function() require('vim._core.ui2').enable({}) end)
+
 -- When running inside tmux, listen on a socket named after the tmux pane
 -- (/tmp/nvim-tmux-$USER/<pane id without %>.sock) so external tools such as
 -- Claude Code can find this instance and open files in it.
