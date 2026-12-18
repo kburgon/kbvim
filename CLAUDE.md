@@ -23,4 +23,5 @@ kbvim is a personal Neovim configuration (targets Neovim 12.x) loaded via `NVIM_
 - **Completion:** `lua/plugins/nvim-cmp.lua` sets up nvim-cmp sources (each `cmp-*` source is its own one-line plugin file) and also defines the buffer-local LSP keymaps in an `LspAttach` autocmd.
 - **Keymaps are spread across files:** global ones in `lua/keymaps.lua`, plugin-specific ones inside each plugin's `M.config()` (notably `telescope_nvim.lua` and `roo_nvim.lua`), and LSP ones in the `LspAttach` autocmd. Check all three before adding a mapping to avoid collisions (e.g. `gr`/`gi`/`gd` are bound both by Telescope and by `LspAttach`).
 - Window navigation uses a Colemak-style `<leader>` + `u/e/n/i` (up/down/left/right) layout.
+- `init.lua` also starts an RPC server at `/tmp/nvim-tmux-$USER/<tmux pane id>.sock` when run inside tmux, so external tools (`~/.claude/bin/nvim-attach`) can find the instance.
 - `lua/git_actions_config.lua` holds custom git helpers invoked from keymaps (uses vim-fugitive's `:G`).
