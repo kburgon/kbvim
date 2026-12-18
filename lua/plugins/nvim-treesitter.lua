@@ -1,30 +1,29 @@
 local function config()
 	vim.api.nvim_create_autocmd('FileType', {
+		-- These are Neovim filetype names (see :set filetype?), not file extensions
 		pattern = {
 			'cs',
-			'csharp',
 			'html',
-			'js',
 			'lua',
-			'cpp',
-			'h',
+			'cpp', -- also .h files
 			'c',
-			'py',
+			'python',
 			'go',
-			'js',
-			'ts',
-			'jsx',
-			'tsx',
+			'javascript',
+			'typescript',
+			'javascriptreact',
+			'typescriptreact',
 			'css',
 			'scss',
-			'md',
-			'sh',
+			'markdown',
+			'sh', -- also .bash files
 			'bash',
 			'zsh',
 			'xml'
 		},
 		callback = function ()
-			vim.treesitter.start()
+			-- pcall: fall back to regex syntax when the parser isn't installed (:TSInstall <lang>)
+			pcall(vim.treesitter.start)
 		end
 	})
 end
