@@ -29,4 +29,3 @@ for name, file_type in vim.fs.dir(plugin_dir) do
 end
 
 require('lazy').setup(lazy_plugins)
-

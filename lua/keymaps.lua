@@ -2,8 +2,6 @@ local nkset = function (shortcut, cmd, opts)
 	vim.keymap.set('n', shortcut, cmd, opts)
 end
 
-nkset('<C-h>', '<cmd>tabp<cr>')
-nkset('<C-l>', '<cmd>tabn<cr>')
 nkset('<leader>u', '<C-w>k')
 nkset('<leader>e', '<C-w>j')
 nkset('<leader>n', '<C-w>h')

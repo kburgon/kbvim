@@ -2,6 +2,7 @@ vim.g.mapleader = " "
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.autoindent = true
+vim.o.autoread = true
 vim.o.shiftwidth = 4
 vim.o.tabstop = 4
 vim.o.wildmenu = true
@@ -15,4 +16,3 @@ vim.o.foldcolumn = '1'
 vim.o.foldlevel = 99
 vim.o.foldlevelstart = 99
 vim.o.foldenable = true
-
